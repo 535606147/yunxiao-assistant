@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <title id="title">打开个人设置</title>
+  <desc id="desc">云效工作台右上角头像菜单中的个人设置入口</desc>
+  <rect width="1400" height="560" fill="#f5f7fa"/>
+  <rect x="28" y="28" width="1344" height="504" rx="22" fill="#fff" stroke="#dfe5eb" stroke-width="2"/>
+  <rect x="28" y="28" width="1344" height="72" rx="22" fill="#f9fbfd"/>
+  <text x="68" y="74" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="700" fill="#1d2733">⌂ 云效工作台</text>
+  <circle cx="1308" cy="64" r="24" fill="#3478f6"/>
+  <path d="M1298 65h20M1308 55v20" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text x="70" y="150" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#647282">云效产品</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#26323f">
+    <rect x="70" y="188" width="180" height="112" rx="16" fill="#eef5ff"/><text x="122" y="255">工作台</text>
+    <rect x="272" y="188" width="180" height="112" rx="16" fill="#f2f6f2"/><text x="314" y="255">项目协作</text>
+    <rect x="474" y="188" width="180" height="112" rx="16" fill="#f2f6f2"/><text x="516" y="255">效能洞察</text>
+  </g>
+  <rect x="1050" y="105" width="300" height="240" rx="16" fill="#fff" stroke="#d7dee7" stroke-width="2"/>
+  <rect x="1066" y="121" width="268" height="54" rx="10" fill="#e8f2ff"/>
+  <text x="1090" y="156" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="700" fill="#2359a8">账号菜单</text>
+  <rect x="1066" y="190" width="268" height="62" rx="10" fill="#e9f6ef" stroke="#2f7a56" stroke-width="3"/>
+  <text x="1090" y="229" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#285f48">个人设置</text>
+  <text x="1090" y="305" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#6e7884">退出登录</text>
+  <path d="M1255 92c-28 16-46 38-58 68" fill="none" stroke="#e9574f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1188 151l9 9 1-14" fill="none" stroke="#e9574f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="358" width="850" height="126" rx="18" fill="#fbfcfd" stroke="#e4e9ee"/>
+  <text x="104" y="410" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#1f2a36">第一步</text>
+  <text x="104" y="453" font-family="Microsoft YaHei, sans-serif" font-size="22" fill="#5e6a76">点击右上角头像，在菜单中选择“个人设置”。</text>
+</svg>

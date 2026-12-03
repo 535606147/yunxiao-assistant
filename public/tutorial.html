@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>教程 - 云效助手</title>
+    <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell shell-mobile tutorial-shell">
+      <section class="hero hero-mobile tutorial-hero">
+        <div>
+          <p class="eyebrow">Tutorial</p>
+          <h1 id="tutorialTitle">教程</h1>
+          <p id="tutorialSubtitle" class="lead"></p>
+        </div>
+        <div class="page-actions">
+          <button id="closeTutorialBtn" class="secondary action-link" type="button">关闭教程</button>
+        </div>
+      </section>
+
+      <section id="tutorialSteps" class="tutorial-steps" aria-live="polite"></section>
+    </main>
+    <script src="/tutorial.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,240 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>云效助手</title>
+    <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=20261012-hover-dock-wecom" />
+  </head>
+  <body>
+    <aside id="sideDock" class="side-dock is-hidden" aria-label="快捷入口">
+      <div class="side-dock-card side-account">
+        <span id="activeProfileMeta" class="hero-chip"></span>
+        <button id="switchProfileBtn" type="button" class="secondary">重新登录</button>
+      </div>
+
+      <nav class="side-dock-card side-nav" aria-label="页面切换">
+        <a class="side-nav-link is-active" href="/">建任务</a>
+        <a class="side-nav-link" href="/task-templates.html">任务模板</a>
+        <a class="side-nav-link" href="/worklog-records.html">工时记录</a>
+        <a class="side-nav-link" href="/worklog-templates.html">工时设置</a>
+      </nav>
+
+      <details id="wecomAibotPanel" class="side-dock-card side-wecom-config">
+        <summary>绑定企业微信机器人</summary>
+        <div class="side-wecom-fields">
+          <a class="tutorial-link" href="/tutorial.html?guide=bot" target="_blank" rel="noopener">查看教程</a>
+          <label>
+            Bot ID
+            <input id="wecomAibotBotId" name="wecomAibotBotId" type="text" autocomplete="off" />
+          </label>
+          <label>
+            Secret
+            <input id="wecomAibotSecret" name="wecomAibotSecret" type="password" autocomplete="off" />
+          </label>
+          <button id="saveWecomAibotBtn" type="button" class="secondary">保存绑定</button>
+          <div id="wecomAibotResult" class="result"></div>
+        </div>
+      </details>
+
+      <div class="startup-setting side-dock-card">
+        <label class="startup-toggle">
+          <input id="startupEnabled" type="checkbox" />
+          <span>开机自动启动</span>
+        </label>
+        <div id="startupStatus" class="meta">正在检查开机启动状态...</div>
+      </div>
+    </aside>
+
+    <main class="shell shell-mobile">
+      <section id="runtimeEnvironmentPanel" class="panel note-panel runtime-panel">
+        <div class="panel-head panel-head-stack compact-gap">
+          <div>
+            <h2>当前本机环境</h2>
+            <p class="section-subtitle">根据当前电脑名和本地网络信息，推荐打开对应页面。规则可在本地配置里调整。</p>
+          </div>
+        </div>
+        <div id="runtimeEnvironmentMeta" class="meta">正在识别当前环境...</div>
+        <div id="runtimeEnvironmentActions" class="page-actions runtime-page-actions"></div>
+      </section>
+
+      <section id="onboardingGate" class="panel main-panel gate-panel">
+        <div class="panel-head panel-head-stack compact-gap">
+          <div>
+            <h2>登录云效助手</h2>
+            <p class="section-subtitle">只需填写个人访问令牌即可登录；登录后可在右侧功能栏选填企业微信机器人。</p>
+          </div>
+        </div>
+
+        <section class="form-card">
+          <div class="card-title">首次配置</div>
+
+          <label class="full bind-label">
+            <span class="label-line">
+              <span>个人访问令牌</span>
+              <a class="field-help-btn tutorial-link" href="/tutorial.html?guide=pat" target="_blank" rel="noopener">教程</a>
+            </span>
+            <input
+              id="userPat"
+              name="userPat"
+              type="password"
+              placeholder="登录必填，仅保存在本机"
+            />
+          </label>
+
+          <div class="full inline-actions">
+            <button id="bindProfileBtn" type="button" class="primary">登录</button>
+          </div>
+
+          <div id="profileBindingResult" class="result full"></div>
+        </section>
+      </section>
+
+      <section id="appWorkspace" class="app-workspace is-hidden">
+      <section class="hero hero-mobile">
+        <div>
+          <p class="eyebrow">Task Builder</p>
+          <h1>建任务</h1>
+        </div>
+      </section>
+
+      <section class="mobile-layout">
+        <section class="panel main-panel">
+          <form id="createTaskForm" class="task-form">
+            <section class="form-card">
+              <div class="card-title">1. 任务模板</div>
+
+              <label class="full">
+                任务模板
+                <select id="createTaskTemplate" name="templateId">
+                  <option value="">不使用模板，手动填写</option>
+                </select>
+              </label>
+
+              <div id="createTaskTemplateHint" class="hint full">
+                模板只做快捷带出，你仍然可以继续修改项目、迭代、需求、参与者和标题。
+              </div>
+
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">2. 任务归属</div>
+
+              <label class="full">
+                项目
+                <select id="createTaskProject" name="spaceId" required>
+                  <option value="">请选择项目</option>
+                </select>
+              </label>
+
+              <label>
+                迭代
+                <select id="createTaskSprint" name="sprintId" disabled>
+                  <option value="">请先选择项目</option>
+                </select>
+              </label>
+
+              <label class="full requirement-field">
+                需求（选填）
+                <input
+                  id="createTaskRequirementSearch"
+                  type="search"
+                  placeholder="请先选择迭代"
+                  disabled
+                />
+                <div id="createTaskRequirementSuggestions" class="requirement-suggestions"></div>
+                <select id="createTaskRequirement" name="requirementId" disabled>
+                  <option value="">请先选择迭代</option>
+                </select>
+              </label>
+
+              <div id="createTaskMeta" class="meta full">正在加载项目配置...</div>
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">3. 时间安排（按项目规则）</div>
+
+              <label>
+                计划开始时间
+                <input id="createTaskPlannedStart" name="plannedStartDate" type="date" />
+              </label>
+
+              <label>
+                计划完成时间
+                <input id="createTaskPlannedEnd" name="plannedEndDate" type="date" />
+              </label>
+
+            </section>
+
+            <section id="createTaskRequiredCard" class="form-card is-hidden">
+              <div class="card-title">4. 项目必填项</div>
+              <div id="createTaskRequiredSummary" class="full summary-box"></div>
+              <div id="createTaskRequiredFields" class="task-required-fields full"></div>
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">5. 参与者（选填，可多选）</div>
+
+              <div class="participant-picker full">
+                <section class="participant-picker-column">
+                  <div class="single-head">搜索参与者</div>
+                  <input id="memberFilter" class="member-filter" type="search" placeholder="搜索人员" />
+                  <div id="memberChoices" class="group-grid"></div>
+                </section>
+
+                <section class="participant-picker-column">
+                  <div class="single-head">已保存分组</div>
+                  <div id="participantConfig" class="participant-config">正在加载参与者配置...</div>
+                </section>
+
+                <section class="selected-member-section">
+                  <div class="selected-participant-head">
+                    <div class="single-head">已选参与者</div>
+                    <div id="createTaskParticipantSummary" class="hint">还没有选择参与者。</div>
+                  </div>
+                  <div id="selectedMemberChoices" class="group-grid"></div>
+                </section>
+              </div>
+
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">6. 任务内容</div>
+
+              <label class="full">
+                任务标题
+                <input
+                  id="createTaskTitle"
+                  name="title"
+                  type="text"
+                  required
+                  placeholder="填写任务标题"
+                />
+              </label>
+
+              <label class="full">
+                任务描述
+                <textarea
+                  id="createTaskDescription"
+                  name="description"
+                  rows="4"
+                  placeholder="补充说明这条任务的工作内容"
+                ></textarea>
+              </label>
+
+            </section>
+
+            <button type="submit" class="primary full action-large">创建任务</button>
+          </form>
+
+          <div id="createTaskResult" class="result"></div>
+        </section>
+
+      </section>
+      </section>
+    </main>
+
+    <script src="/app.js?v=20261012-hover-dock-wecom"></script>
+  </body>
+</html>

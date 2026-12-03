@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工时记录 - 云效助手</title>
+    <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=20261027-worklog-actions" />
+  </head>
+  <body class="worklog-records-body">
+    <aside id="sideDock" class="side-dock side-dock-compact is-hidden" aria-label="快捷入口">
+      <nav class="side-dock-card side-nav" aria-label="页面切换">
+        <a class="side-nav-link" href="/">建任务</a>
+        <a class="side-nav-link" href="/task-templates.html">任务模板</a>
+        <a class="side-nav-link is-active" href="/worklog-records.html">工时记录</a>
+        <a class="side-nav-link" href="/worklog-templates.html">工时设置</a>
+        <a class="side-nav-link" href="/#wecomAibotPanel">绑定企业微信</a>
+      </nav>
+    </aside>
+
+    <main class="shell worklog-records-shell">
+      <section class="hero hero-mobile">
+        <div>
+          <p class="eyebrow">Worklog History</p>
+          <h1>工时记录</h1>
+          <p class="lead">查看最近 30 天。漏填日期可以补填任务，也可以标记为请假或节假日。</p>
+        </div>
+      </section>
+
+      <section class="panel main-panel worklog-history-panel">
+        <div class="panel-head panel-head-stack compact-gap">
+          <div>
+            <h2>最近 30 天</h2>
+            <p id="worklogHistoryRange" class="section-subtitle">正在读取云效工时记录...</p>
+          </div>
+          <button id="refreshWorklogHistoryBtn" type="button" class="secondary mini-button">刷新记录</button>
+        </div>
+
+        <div class="worklog-history-summary" aria-label="工时概览">
+          <div><strong id="worklogTotalHours">—</strong><span>已登记工时</span></div>
+          <div><strong id="worklogCompleteDays">—</strong><span>已填工作日</span></div>
+          <div><strong id="worklogMissingDays">—</strong><span>漏填工作日</span></div>
+        </div>
+
+        <div id="worklogHistoryResult" class="result" aria-live="polite"></div>
+        <div id="worklogDayGrid" class="worklog-day-grid" aria-label="每日工时记录"></div>
+      </section>
+
+      <section id="worklogDayPanel" class="panel main-panel worklog-day-panel is-hidden" aria-live="polite">
+        <div class="panel-head panel-head-stack compact-gap">
+          <div>
+            <p class="eyebrow">Selected Day</p>
+            <h2 id="selectedWorklogDate">选择一个日期</h2>
+            <p id="selectedWorklogHint" class="section-subtitle"></p>
+          </div>
+        </div>
+
+        <div id="selectedDayExistingRecords" class="worklog-existing-records"></div>
+        <div id="worklogDayEntryActions" class="inline-actions is-hidden">
+          <button id="loadWorklogTasksBtn" type="button" class="primary">添加工时</button>
+        </div>
+        <div id="selectedDayTaskPicker" class="worklog-day-task-picker"></div>
+
+        <div id="worklogDayStatusActions" class="worklog-day-status-actions is-hidden">
+          <span>调整日期状态：</span>
+          <button type="button" class="secondary is-hidden" data-day-status="workday">改为工作日</button>
+          <button type="button" class="secondary" data-day-status="leave">标记请假</button>
+          <button type="button" class="secondary" data-day-status="holiday">标记节假日</button>
+          <button type="button" class="secondary is-hidden" data-day-status="">取消标记</button>
+        </div>
+
+        <div id="worklogDayActions" class="worklog-day-actions is-hidden">
+          <div id="selectedDayRemaining" class="summary-box compact-box">还需分配 8 小时</div>
+          <div class="inline-actions">
+            <button id="averageSelectedTasksBtn" type="button" class="secondary">平均分到已选任务</button>
+            <button id="submitSelectedDayBtn" type="button" class="primary">补填这一天</button>
+          </div>
+        </div>
+        <div id="worklogDayResult" class="result" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/worklog-records.js?v=20261027-worklog-actions"></script>
+  </body>
+</html>

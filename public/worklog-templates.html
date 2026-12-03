@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工时设置 - 云效助手</title>
+    <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=20261012-hover-dock-wecom" />
+  </head>
+  <body>
+    <aside id="sideDock" class="side-dock side-dock-compact is-hidden" aria-label="快捷入口">
+      <nav class="side-dock-card side-nav" aria-label="页面切换">
+        <a class="side-nav-link" href="/">建任务</a>
+        <a class="side-nav-link" href="/task-templates.html">任务模板</a>
+        <a class="side-nav-link" href="/worklog-records.html">工时记录</a>
+        <a class="side-nav-link is-active" href="/worklog-templates.html">工时设置</a>
+        <a class="side-nav-link" href="/#wecomAibotPanel">绑定企业微信</a>
+      </nav>
+    </aside>
+
+    <main class="shell shell-mobile">
+      <section class="hero hero-mobile">
+        <div>
+          <p class="eyebrow">Work Hours</p>
+          <h1>工时设置</h1>
+          <p class="lead">默认每天 8 小时；这里修改的数字只在当天生效，第二天自动恢复 8 小时。</p>
+        </div>
+      </section>
+
+      <section class="mobile-layout">
+        <section class="panel main-panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h2>默认工时时长</h2>
+              <p class="section-subtitle">默认 8 小时。临时加班或请假时，只改今天的总工时即可。</p>
+            </div>
+          </div>
+
+          <form id="worklogHoursForm" class="task-form">
+            <section class="form-card">
+              <div class="card-title">工时时长</div>
+
+              <label class="full">
+                每日总工时
+                <input
+                  id="worklogHours"
+                  name="totalHours"
+                  type="number"
+                  min="0.5"
+                  max="24"
+                  step="0.5"
+                  value="8"
+                  required
+                />
+              </label>
+
+              <div class="quick-hour-grid full">
+                <button type="button" class="secondary" data-hour-value="4">4 小时</button>
+                <button type="button" class="secondary" data-hour-value="6">6 小时</button>
+                <button type="button" class="secondary" data-hour-value="8">8 小时</button>
+                <button type="button" class="secondary" data-hour-value="10">10 小时</button>
+              </div>
+
+              <div id="worklogHoursHint" class="summary-box compact-box full">
+                今日生效工时：8 小时
+              </div>
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">定时提醒</div>
+              <p class="section-subtitle full">开启后，已绑定机器人会先推送提醒，再打开保留 2 分钟的今日工时窗口。</p>
+
+              <label class="check-row full">
+                <input id="worklogReminderEnabled" name="reminderEnabled" type="checkbox" />
+                <span>启用每日工时提醒</span>
+              </label>
+
+              <label>
+                提醒时间
+                <input id="worklogReminderTime" name="reminderTime" type="time" value="17:00" />
+              </label>
+
+              <label>
+                提醒规则
+                <select id="worklogReminderRule" name="reminderRule">
+                  <option value="workdays">仅工作日</option>
+                  <option value="everyday">每天</option>
+                </select>
+              </label>
+
+              <div id="worklogReminderHint" class="summary-box compact-box full">
+                当前未启用工时提醒。
+              </div>
+
+              <p class="hint reminder-setup-note full">
+                提醒依赖云效助手在后台运行；建议开启右侧的“开机自动启动”。
+              </p>
+            </section>
+
+            <button type="submit" class="primary full action-large">保存今日工时</button>
+          </form>
+
+          <div id="worklogHoursResult" class="result"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/worklog-templates.js?v=20261012-worklog-popup-2m"></script>
+  </body>
+</html>

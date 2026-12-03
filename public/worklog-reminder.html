@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>今日工时提醒 - 云效助手</title>
+    <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=20261012-worklog-popup-1m" />
+  </head>
+  <body class="worklog-reminder-body">
+    <main class="worklog-reminder-shell">
+      <section class="worklog-reminder-card" aria-labelledby="worklogReminderTitle">
+        <header class="worklog-reminder-head">
+          <div>
+            <p class="eyebrow">Worklog Reminder</p>
+            <h1 id="worklogReminderTitle">今日工时</h1>
+          </div>
+          <button id="averageWorklogBtn" class="secondary worklog-average-btn" type="button" disabled>
+            平均分
+          </button>
+        </header>
+
+        <div id="remainingHours" class="worklog-remaining" aria-live="polite">
+          一共工时剩余 8 小时
+        </div>
+        <div id="popupCountdown" class="worklog-popup-countdown" aria-live="polite">
+          此窗口将在 120 秒后自动关闭
+        </div>
+
+        <div id="worklogReminderTasks" class="worklog-reminder-tasks">
+          <div class="worklog-reminder-empty">正在读取今天的任务...</div>
+        </div>
+
+        <div id="worklogReminderResult" class="result" aria-live="polite"></div>
+
+        <footer class="worklog-reminder-actions">
+          <button id="submitWorklogBtn" class="primary" type="button" disabled>提交今日工时</button>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="/worklog-reminder.js?v=20261012-worklog-submit-close"></script>
+  </body>
+</html>

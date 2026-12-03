@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <title id="title">复制新建的访问令牌</title>
+  <desc id="desc">令牌创建成功后显示一次，点击复制并保存到云效助手</desc>
+  <rect width="1400" height="560" fill="#f5f7fa"/>
+  <rect x="28" y="28" width="1344" height="504" rx="22" fill="#fff" stroke="#dfe5eb" stroke-width="2"/>
+  <text x="70" y="90" font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#1d2733">个人访问令牌</text>
+  <rect x="70" y="130" width="1260" height="250" rx="18" fill="#fbfcfd" stroke="#dce3ea" stroke-width="2"/>
+  <text x="104" y="185" font-family="Microsoft YaHei, sans-serif" font-size="24" font-weight="700" fill="#25313d">云效助手</text>
+  <text x="104" y="236" font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#65717d">访问令牌</text>
+  <rect x="104" y="258" width="910" height="66" rx="10" fill="#eef2f5"/>
+  <text x="130" y="301" font-family="Microsoft YaHei, sans-serif" font-size="25" letter-spacing="8" fill="#687582">••••••••••••••••</text>
+  <rect x="1034" y="258" width="168" height="66" rx="10" fill="#3478f6"/>
+  <text x="1089" y="299" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#fff">复制</text>
+  <circle cx="1248" cy="291" r="24" fill="#dff2e7"/>
+  <path d="M1237 291l8 8 15-18" fill="none" stroke="#2f7a56" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="70" y="410" width="1260" height="82" rx="16" fill="#fff5e1" stroke="#f0d38c" stroke-width="2"/>
+  <text x="104" y="448" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#745718">令牌仅显示一次，请立即复制并保存。</text>
+  <text x="104" y="478" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#75684e">回到云效助手粘贴令牌并登录，不要截图或转发令牌。</text>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "yunxiao-assistant-poc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "bin": "src/server.mjs",
+  "scripts": {
+    "postinstall": "node node_modules/electron/install.js",
+    "start": "node scripts/start-local.mjs",
+    "start:desktop": "electron .",
+    "start:env": "node --env-file=.env.local scripts/start-local.mjs",
+    "dev": "node --watch scripts/start-local.mjs",
+    "dev:env": "node --watch --env-file=.env.local scripts/start-local.mjs",
+    "build:exe:prepare": "node scripts/build-exe.mjs --prepare-only",
+    "build:exe": "node scripts/build-exe.mjs",
+    "build:portable": "node scripts/build-portable-dist.mjs",
+    "build:desktop": "node scripts/build-desktop.mjs",
+    "test:task-fields": "node tests/task-create-config-check.mjs",
+    "poc:help": "node scripts/yunxiao-poc.mjs help",
+    "migrate:mysql": "node --env-file=.env.local scripts/migrate-json-to-mysql.mjs"
+  },
+  "pkg": {
+    "scripts": [
+      "src/**/*.mjs"
+    ]
+  },
+  "dependencies": {
+    "mysql2": "^3.22.2",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "electron": "^44.7.2"
+  }
+}

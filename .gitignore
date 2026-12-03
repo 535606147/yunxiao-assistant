@@ -1,0 +1,12 @@
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+artifacts/
+runtime/
+tmp/
+logs/
+*.log
+*.sql
+config/private/

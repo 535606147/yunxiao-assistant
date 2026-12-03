@@ -1,0 +1,18 @@
+{
+  "selectedTemplateId": "default-worklog-hours",
+  "selectedTemplateIds": {},
+  "items": [
+    {
+      "id": "default-worklog-hours",
+      "name": "8 小时",
+      "ownerUserId": "",
+      "isSystem": true,
+      "totalHours": 8,
+      "reminderEnabled": false,
+      "reminderTime": "17:00",
+      "reminderRule": "workdays",
+      "descriptionTemplate": "",
+      "note": ""
+    }
+  ]
+}

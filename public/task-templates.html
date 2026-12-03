@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>任务模板 - 云效助手</title>
+    <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css?v=20261012-hover-dock-wecom" />
+  </head>
+  <body>
+    <aside id="sideDock" class="side-dock side-dock-compact is-hidden" aria-label="快捷入口">
+      <nav class="side-dock-card side-nav" aria-label="页面切换">
+        <a class="side-nav-link" href="/">建任务</a>
+        <a class="side-nav-link is-active" href="/task-templates.html">任务模板</a>
+        <a class="side-nav-link" href="/worklog-records.html">工时记录</a>
+        <a class="side-nav-link" href="/worklog-templates.html">工时设置</a>
+        <a class="side-nav-link" href="/#wecomAibotPanel">绑定企业微信</a>
+      </nav>
+    </aside>
+
+    <main class="shell shell-mobile">
+      <section class="hero hero-mobile">
+        <div>
+          <p class="eyebrow">Task Templates</p>
+          <h1>任务模板</h1>
+        </div>
+      </section>
+
+      <section class="mobile-layout">
+        <section class="panel secondary-panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h2>参与者分组</h2>
+            </div>
+          </div>
+
+          <section class="form-card participant-group-card">
+            <div class="card-title">分组维护</div>
+            <div class="participant-sync-row full">
+              <div id="participantSyncMeta" class="meta">正在读取本地参与者名单...</div>
+              <button id="refreshParticipantsBtn" type="button" class="secondary mini-button">立即更新名单</button>
+            </div>
+
+            <form id="participantGroupForm" class="inline-form full">
+              <label class="full">
+                分组名称
+                <input id="participantGroupName" name="participantGroupName" type="text" placeholder="填写分组名称" />
+              </label>
+
+              <label class="full">
+                搜索成员
+                <input id="participantGroupMemberFilter" type="search" placeholder="输入姓名筛选可加入成员" />
+              </label>
+
+              <div id="participantGroupMemberChoices" class="group-grid full"></div>
+              <div class="selected-member-section full">
+                <div class="single-head">已选成员</div>
+                <div id="participantGroupSelectedMembers" class="group-grid"></div>
+              </div>
+              <div class="participant-group-form-actions full">
+                <button id="participantGroupSaveButton" type="submit" class="secondary participant-group-save-btn">保存参与者分组</button>
+                <button id="participantGroupCancelEditButton" type="button" class="secondary is-hidden">取消修改</button>
+              </div>
+            </form>
+
+            <div id="participantGroupFormResult" class="result full"></div>
+
+            <div class="saved-group-section full">
+              <div class="single-head saved-group-title">已保存分组</div>
+              <div id="participantGroupList" class="group-list"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel main-panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h2>新增任务模板</h2>
+              <p class="section-subtitle">模板只负责带出默认内容，计划开始和完成时间仍由创建任务时确认。</p>
+            </div>
+          </div>
+
+          <form id="templateForm" class="task-form">
+            <section class="form-card">
+              <div class="card-title">1. 基础信息</div>
+
+              <label class="full">
+                模板名称
+                <input id="templateName" name="name" type="text" required placeholder="填写模板名称" />
+              </label>
+
+              <label class="full">
+                任务标题（选填）
+                <input id="templateTitle" name="title" type="text" placeholder="填写后，使用模板时自动带入任务标题" />
+              </label>
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">2. 默认归属</div>
+
+              <label class="full">
+                项目
+                <select id="templateProject" name="spaceId" required>
+                  <option value="">请选择项目</option>
+                </select>
+              </label>
+
+              <label>
+                迭代
+                <select id="templateSprint" name="sprintId" disabled>
+                  <option value="">请先选择项目</option>
+                </select>
+              </label>
+
+              <label class="full requirement-field">
+                需求
+                <div class="requirement-search-row">
+                  <input
+                    id="templateRequirementSearch"
+                    type="search"
+                    placeholder="搜索需求标题或编号"
+                    disabled
+                  />
+                  <select
+                    id="templateRequirementStatus"
+                    class="requirement-status-filter"
+                    aria-label="需求状态筛选"
+                    disabled
+                  >
+                    <option value="all">全部状态</option>
+                    <option value="open">未完成</option>
+                    <option value="todo">待处理</option>
+                    <option value="progress">进行中</option>
+                    <option value="acceptance">待验收</option>
+                    <option value="done">已完成</option>
+                  </select>
+                </div>
+                <div id="templateRequirementSuggestions" class="requirement-suggestions"></div>
+                <select id="templateRequirement" name="requirementId" disabled>
+                  <option value="">请先选择项目</option>
+                </select>
+              </label>
+
+              <div id="templateMeta" class="meta full">正在加载项目配置...</div>
+            </section>
+
+            <section class="form-card">
+              <div class="card-title">3. 默认参与者</div>
+
+              <details class="assist-details participant-picker-details full">
+                <summary>展开参与者多选区</summary>
+                <div id="templateParticipantConfig" class="participant-config">正在加载参与者配置...</div>
+
+                <div class="full compact-section">
+                  <label class="full">
+                    搜索人员
+                    <input id="templateMemberFilter" type="search" placeholder="输入姓名筛选可加入成员" />
+                  </label>
+                  <div id="templateMemberChoices" class="group-grid"></div>
+                  <div class="selected-member-section full">
+                    <div class="single-head">已选单人</div>
+                    <div id="templateSelectedMemberChoices" class="group-grid"></div>
+                  </div>
+                </div>
+              </details>
+
+              <div id="templateParticipantHint" class="hint full summary-box compact-box">
+                当前默认不带参与者。
+              </div>
+            </section>
+
+            <button type="submit" class="primary full action-large">保存任务模板</button>
+          </form>
+
+          <div id="templateFormResult" class="result"></div>
+        </section>
+
+        <section class="panel secondary-panel">
+          <div class="panel-head panel-head-stack compact-gap">
+            <div>
+              <h2>现有任务模板</h2>
+            </div>
+            <button id="reloadTemplatesBtn" class="secondary">刷新任务模板</button>
+          </div>
+
+          <div id="templateListMeta" class="meta">正在加载任务模板...</div>
+          <div id="templateList" class="template-list"></div>
+          <div id="templateDeleteResult" class="result"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/task-templates.js?v=20261012-manual-sync"></script>
+  </body>
+</html>

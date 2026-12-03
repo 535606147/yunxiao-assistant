@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <title id="title">进入个人访问令牌并新建</title>
+  <desc id="desc">个人设置页面左侧个人访问令牌入口和右上角新建令牌按钮</desc>
+  <rect width="1400" height="560" fill="#f5f7fa"/>
+  <rect x="28" y="28" width="1344" height="504" rx="22" fill="#fff" stroke="#dfe5eb" stroke-width="2"/>
+  <rect x="28" y="28" width="1344" height="72" rx="22" fill="#f9fbfd"/>
+  <text x="70" y="74" font-family="Microsoft YaHei, sans-serif" font-size="26" font-weight="700" fill="#1d2733">个人设置</text>
+  <rect x="28" y="100" width="270" height="432" fill="#fbfcfd"/>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="21">
+    <text x="64" y="160" fill="#5f6b77">个人信息</text>
+    <rect x="45" y="184" width="236" height="62" rx="10" fill="#e8f2ff" stroke="#3478f6" stroke-width="3"/>
+    <text x="64" y="223" font-weight="700" fill="#2359a8">个人访问令牌</text>
+    <text x="64" y="294" fill="#5f6b77">SSH 公钥</text>
+  </g>
+  <text x="350" y="155" font-family="Microsoft YaHei, sans-serif" font-size="30" font-weight="700" fill="#1d2733">个人访问令牌</text>
+  <text x="350" y="195" font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#687583">个人访问令牌可用于访问 OpenAPI。</text>
+  <rect x="1148" y="120" width="164" height="56" rx="10" fill="#3478f6"/>
+  <text x="1182" y="156" font-family="Microsoft YaHei, sans-serif" font-size="21" font-weight="700" fill="#fff">新建令牌</text>
+  <path d="M1110 210c45-3 90-17 128-40" fill="none" stroke="#e9574f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1226 169l14 1-7 12" fill="none" stroke="#e9574f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="350" y="250" width="962" height="154" rx="16" fill="#fbfcfd" stroke="#e1e6ec" stroke-width="2"/>
+  <text x="382" y="301" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="700" fill="#303b46">尚未创建用于云效助手的令牌</text>
+  <text x="382" y="348" font-family="Microsoft YaHei, sans-serif" font-size="19" fill="#73808c">点击“新建令牌”开始配置。</text>
+  <rect x="350" y="438" width="962" height="58" rx="14" fill="#eef7f1"/>
+  <text x="382" y="475" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#376a51">第二步：先选择左侧“个人访问令牌”，再点击“新建令牌”。</text>
+</svg>
